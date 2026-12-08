@@ -2020,6 +2020,10 @@ export type Database = {
           sort_order: number
         }[]
       }
+      get_public_landing_content: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_shared_schedule: {
         Args: { _from: string; _to: string }
         Returns: {

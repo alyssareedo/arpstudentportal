@@ -28,33 +28,85 @@ export const defaultLanding: LandingContent = {
 };
 
 let cache: LandingContent | null = null;
+let cacheSessionId: string | null | undefined;
 let pending: Promise<LandingContent> | null = null;
+let pendingSessionId: string | null | undefined;
+let activeSessionId: string | null | undefined;
+let loadVersion = 0;
+let authListenerInstalled = false;
 const listeners = new Set<(c: LandingContent) => void>();
 
-function load() {
-  if (!pending) {
-    pending = Promise.resolve(
-      supabase.from("landing_content").select("content").eq("id", 1).maybeSingle()
-    ).then(({ data }) => {
-      cache = { ...defaultLanding, ...((data?.content as Partial<LandingContent>) ?? {}) };
-      listeners.forEach((l) => l(cache!));
-      return cache;
-    });
-  }
-  return pending;
+function changeSessionScope(sessionId: string | null) {
+  if (activeSessionId === sessionId) return false;
+  activeSessionId = sessionId;
+  loadVersion += 1;
+  cache = null;
+  cacheSessionId = undefined;
+  pending = null;
+  pendingSessionId = undefined;
+  listeners.forEach((listener) => listener(defaultLanding));
+  return true;
+}
+
+function installAuthListener() {
+  if (authListenerInstalled) return;
+  authListenerInstalled = true;
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (changeSessionScope(session?.user.id ?? null)) {
+      window.setTimeout(() => { void load(); }, 0);
+    }
+  });
+}
+
+async function load() {
+  const { data: { session } } = await supabase.auth.getSession();
+  const sessionId = session?.user.id ?? null;
+  changeSessionScope(sessionId);
+
+  if (cache && cacheSessionId === sessionId) return cache;
+  if (pending && pendingSessionId === sessionId) return pending;
+
+  const version = loadVersion;
+  const request = (async () => {
+    let content: unknown;
+    if (sessionId) {
+      const { data } = await supabase.from("landing_content").select("content").eq("id", 1).maybeSingle();
+      content = data?.content;
+    } else {
+      const { data } = await supabase.rpc("get_public_landing_content");
+      content = data;
+    }
+
+    if (version !== loadVersion || activeSessionId !== sessionId) return cache ?? defaultLanding;
+
+    cache = { ...defaultLanding, ...((content as Partial<LandingContent> | null) ?? {}) };
+    cacheSessionId = sessionId;
+    listeners.forEach((listener) => listener(cache!));
+    return cache;
+  })();
+
+  pending = request;
+  pendingSessionId = sessionId;
+  request.then(
+    () => { if (pending === request) { pending = null; pendingSessionId = undefined; } },
+    () => { if (pending === request) { pending = null; pendingSessionId = undefined; } },
+  );
+  return request;
 }
 
 /** Call after saving so every open page picks up the new content. */
 export function publishLanding(c: LandingContent) {
   cache = c;
+  cacheSessionId = activeSessionId;
   listeners.forEach((l) => l(c));
 }
 
 export function useSiteContent() {
   const [c, setC] = useState<LandingContent>(cache ?? defaultLanding);
   useEffect(() => {
+    installAuthListener();
     listeners.add(setC);
-    load();
+    void load();
     return () => { listeners.delete(setC); };
   }, []);
   return c;

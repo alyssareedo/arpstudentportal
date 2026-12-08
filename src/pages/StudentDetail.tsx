@@ -210,7 +210,7 @@ export default function StudentDetail() {
           <TabsTrigger value="overview" className="rounded-full">Overview</TabsTrigger>
           <TabsTrigger value="lessons" className="rounded-full">Lessons</TabsTrigger>
           <TabsTrigger value="curriculum" className="rounded-full">Curriculum</TabsTrigger>
-          <TabsTrigger value="homework" className="rounded-full">Homework</TabsTrigger>
+          <TabsTrigger value="homework" className="rounded-full">Teacher Notes</TabsTrigger>
           {isAdmin && <TabsTrigger value="edit" className="rounded-full">Edit</TabsTrigger>}
         </TabsList>
 
@@ -256,7 +256,7 @@ export default function StudentDetail() {
                 <Input
                   value={lessonQuery}
                   onChange={(e) => setLessonQuery(e.target.value)}
-                  placeholder="Search topic, homework, lesson links or date…"
+                  placeholder="Search topic, teacher notes, lesson links or date…"
                   className="h-9 max-w-sm rounded-full"
                 />
                 <Select value={lessonStatus} onValueChange={setLessonStatus}>
@@ -328,7 +328,7 @@ export default function StudentDetail() {
                           <span className="font-semibold text-primary">{q.score}{q.max != null ? ` / ${q.max}` : ""}</span>
                         </p>
                       ))}
-                      {l.homework && <p className="mt-2 text-sm"><span className="font-medium">Homework: </span>{l.homework}</p>}
+                      {l.homework && <p className="mt-2 text-sm"><span className="font-medium">Teacher notes: </span>{l.homework}</p>}
                       {l.notes && <p className="mt-1 text-sm text-muted-foreground"><span className="font-medium">Lesson links:</span> {l.notes}</p>}
                     </div>
                   </div>
@@ -354,18 +354,18 @@ export default function StudentDetail() {
                   </div>
                   {isAdmin && (
                     <ConfirmDeleteButton
-                      title="Delete this homework?"
-                      description="The homework entry is permanently removed for this student."
+                      title="Delete this teacher note?"
+                      description="The teacher note is permanently removed for this student."
                       onConfirm={async () => {
                         const { error } = await supabase.from("homework").delete().eq("id", h.id);
                         if (error) throw error;
-                        toast.success("Homework deleted"); reload();
+                        toast.success("Teacher note deleted"); reload();
                       }}
                     />
                   )}
                 </div>
               ))}
-              {homework.length === 0 && <p className="text-center text-sm text-muted-foreground">No homework yet.</p>}
+              {homework.length === 0 && <p className="text-center text-sm text-muted-foreground">No teacher notes yet.</p>}
             </CardContent>
           </Card>
         </TabsContent>
@@ -495,7 +495,7 @@ function AddLessonDialog({ studentId, onSaved }: { studentId: string; onSaved: (
           </div>
           <div className="grid gap-2"><Label>Topic</Label><Input value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })} /></div>
           <div className="grid gap-2"><Label>Zoom link</Label><Input value={form.zoom_link} onChange={(e) => setForm({ ...form, zoom_link: e.target.value })} /></div>
-          <div className="grid gap-2"><Label>Homework</Label><Textarea rows={2} value={form.homework} onChange={(e) => setForm({ ...form, homework: e.target.value })} /></div>
+          <div className="grid gap-2"><Label>Teacher Notes</Label><Textarea rows={2} value={form.homework} onChange={(e) => setForm({ ...form, homework: e.target.value })} /></div>
           <div className="grid gap-2"><Label>Lesson links</Label><Textarea rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
           <div className="space-y-2">
             <Label>Quiz / test scores</Label>
@@ -607,7 +607,7 @@ export function EditLessonDialog({ lesson, onSaved }: { lesson: Lesson; onSaved:
             </Select>
           </div>
           <div className="grid gap-2"><Label>Zoom link</Label><Input value={form.zoom_link} onChange={(e) => setForm({ ...form, zoom_link: e.target.value })} /></div>
-          <div className="grid gap-2"><Label>Homework</Label><Textarea rows={2} value={form.homework} onChange={(e) => setForm({ ...form, homework: e.target.value })} /></div>
+          <div className="grid gap-2"><Label>Teacher Notes</Label><Textarea rows={2} value={form.homework} onChange={(e) => setForm({ ...form, homework: e.target.value })} /></div>
           <div className="grid gap-2"><Label>Lesson links</Label><Textarea rows={3} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
           <div className="space-y-2">
             <Label>Quiz / test scores</Label>
@@ -738,7 +738,7 @@ function AccountActionsDialog({ studentId, email, fullName, phone, isPlaceholder
         <div className="grid gap-3">
           {isPlaceholder && (
             <p className="rounded-md bg-secondary/60 p-2 text-xs text-muted-foreground">
-              This account uses a placeholder email. Replace it with a real address any time — all lessons, tests and homework will stay.
+              This account uses a placeholder email. Replace it with a real address any time — all lessons, tests and teacher notes will stay.
             </p>
           )}
           <div className="grid gap-2">

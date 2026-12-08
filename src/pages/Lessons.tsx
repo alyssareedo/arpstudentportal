@@ -87,7 +87,7 @@ export default function Lessons() {
                       <Badge variant="outline" className="rounded-full">{l.profiles.level}</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">{l.profiles.full_name} · {l.lesson_date} at {l.lesson_time}</p>
-                    {l.homework && <p className="mt-1 text-sm"><span className="font-medium">HW:</span> {l.homework}</p>}
+                    {l.homework && <p className="mt-1 text-sm"><span className="font-medium">Teacher notes:</span> {l.homework}</p>}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {(l.zoom_link || l.teams_link) && (

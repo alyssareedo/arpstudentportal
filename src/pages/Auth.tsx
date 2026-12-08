@@ -61,7 +61,7 @@ export default function Auth() {
             </span>
           </h1>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">
-            Your home for lessons, homework and progress — together with your teacher.
+            Your home for lessons, teacher notes and progress — together with your teacher.
           </p>
         </div>
 

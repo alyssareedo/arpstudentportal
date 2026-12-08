@@ -87,7 +87,7 @@ export default function MyProfile() {
         <TabsList className="w-full justify-start overflow-x-auto rounded-full">
           <TabsTrigger value="progress" className="rounded-full">Progress</TabsTrigger>
           <TabsTrigger value="lessons" className="rounded-full">My lessons</TabsTrigger>
-          <TabsTrigger value="homework" className="rounded-full">Homework</TabsTrigger>
+          <TabsTrigger value="homework" className="rounded-full">Teacher Notes</TabsTrigger>
           <TabsTrigger value="curriculum" className="rounded-full">Curriculum</TabsTrigger>
           <TabsTrigger value="payments" className="rounded-full">Payments</TabsTrigger>
         </TabsList>
@@ -179,7 +179,7 @@ export default function MyProfile() {
                   </div>
                 </button>
               ))}
-              {homework.length === 0 && <p className="text-center text-sm text-muted-foreground">No homework assigned yet.</p>}
+              {homework.length === 0 && <p className="text-center text-sm text-muted-foreground">No teacher notes assigned yet.</p>}
             </CardContent>
           </Card>
         </TabsContent>

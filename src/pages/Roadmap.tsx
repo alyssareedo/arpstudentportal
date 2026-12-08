@@ -83,7 +83,7 @@ export default function Roadmap() {
           </CardContent>
         </Card>
 
-        <Card><CardHeader><CardTitle>Homework</CardTitle></CardHeader>
+        <Card><CardHeader><CardTitle>Teacher Notes</CardTitle></CardHeader>
           <CardContent>
             {openHw.length === 0 ? <p className="text-sm text-muted-foreground">Nothing pending. 🎉</p> : (
               <ul className="space-y-2">{openHw.map(h => (

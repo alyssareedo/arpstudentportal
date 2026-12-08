@@ -63,7 +63,7 @@ export const CURRICULUM_COLORS: { value: string; label: string; className: strin
   { value: "primary", label: "Core lesson", className: "bg-primary/15 text-primary border-primary/30", swatch: "bg-primary" },
   { value: "accent", label: "Speaking", className: "bg-accent/15 text-accent border-accent/30", swatch: "bg-accent" },
   { value: "success", label: "Review", className: "bg-success/15 text-success border-success/30", swatch: "bg-success" },
-  { value: "warning", label: "Homework", className: "bg-warning/15 text-warning-foreground border-warning/40", swatch: "bg-warning" },
+  { value: "warning", label: "Teacher Notes", className: "bg-warning/15 text-warning-foreground border-warning/40", swatch: "bg-warning" },
   { value: "destructive", label: "Assessment", className: "bg-destructive/10 text-destructive border-destructive/30", swatch: "bg-destructive" },
   { value: "rose", label: "Rose", className: "bg-[hsl(var(--cur-rose)/0.15)] text-[hsl(var(--cur-rose))] border-[hsl(var(--cur-rose)/0.35)]", swatch: "bg-[hsl(var(--cur-rose))]" },
   { value: "amber", label: "Amber", className: "bg-[hsl(var(--cur-amber)/0.15)] text-[hsl(var(--cur-amber))] border-[hsl(var(--cur-amber)/0.35)]", swatch: "bg-[hsl(var(--cur-amber))]" },
